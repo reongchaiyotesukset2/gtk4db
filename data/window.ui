@@ -1,38 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <requires lib="libadwaita" version="1.0"/>
+  <requires lib="libadwaita" version="1.4"/>
 
-  <template class="TravelBuddyWindow" parent="AdwApplicationWindow">
-    <property name="title" translatable="yes">เพื่อนเดินทาง</property>
-    <property name="default-width">800</property>
-    <property name="default-height">600</property>
-
+  <object class="AdwApplicationWindow" id="Window">
+    <property name="title">Window</property>
+    <property name="default-width">600</property>
+    <property name="default-height">400</property>
     <property name="content">
       <object class="GtkBox" id="main_box">
         <property name="orientation">vertical</property>
-        <property name="halign">fill</property>
-        <property name="valign">fill</property>
-        <property name="hexpand">true</property>
-        <property name="vexpand">true</property>
-
+        <property name="halign">center</property>
+        <property name="valign">center</property>
+        <property name="hexpand">True</property>
+        <property name="vexpand">True</property>
         <child>
-          <object class="GtkButton" id="center_button">
-            <property name="label" translatable="yes">เริ่มต้นการเดินทาง</property>
+          <object class="GtkButton" id="button">
+            <property name="label">Button</property>
             <property name="halign">center</property>
             <property name="valign">center</property>
-            <property name="hexpand">true</property>
-            <property name="vexpand">true</property>
-            <property name="width-request">200</property>
-            <property name="height-request">60</property>
-            <style>
-              <class name="pill"/>
-              <class name="suggested-action"/>
-            </style>
-            <signal name="clicked" handler="on_center_button_clicked" swapped="no"/>
           </object>
         </child>
       </object>
     </property>
-  </template>
+  </object>
 </interface>

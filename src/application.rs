@@ -74,7 +74,7 @@ mod imp {
                 return;
             }
 
-            let window = Window::new(&self.model, &app);
+            let window = Window::new(&app);
             window.present();
             self.window.replace(Some(window.downgrade()));
 

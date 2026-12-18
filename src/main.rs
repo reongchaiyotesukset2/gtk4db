@@ -2,6 +2,7 @@ use gtk::{gio, glib};
 //mod config;
 mod application;
 mod widgets;
+
 use application::Application;
 fn main()->glib::ExitCode {  
   

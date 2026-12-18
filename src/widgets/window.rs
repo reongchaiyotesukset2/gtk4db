@@ -19,8 +19,9 @@ mod imp {
 
     use super::*;
 
-    #[template(resource = "com/example/gtk4db")]
-    #[derive(Default, gtk::CompositeTemplate, glib::Properties)]
+  #[derive(Default, gtk::CompositeTemplate, glib::Properties)]
+    #[template(resource = "com/example/myapp")]
+    
     #[properties(wrapper_type = super::Window)]
     pub struct Window {
         #[template_child]
@@ -37,7 +38,7 @@ mod imp {
 
         fn class_init(klass: &mut Self::Class) {
             klass.bind_template();
-            klass.bind_template_instance_callbacks();
+           // klass.bind_template_instance_callbacks();
             
         }
 
@@ -61,7 +62,7 @@ mod imp {
     impl InitableImpl for Window {
         fn init(&self, _cancellable: Option<&gio::Cancellable>) -> Result<(), glib::Error> {
             let win = self.obj();
-            let app = win.app();
+           // let app = win.app();
             
             Ok(())
         }
@@ -77,7 +78,7 @@ glib::wrapper! {
 }
 
 impl Window {
-  /*
+  
     pub fn new(app: &Application) -> Self {
         gio::Initable::builder()
             .property("application", app)
@@ -88,5 +89,5 @@ impl Window {
     fn app(&self) -> Application {
         self.application().and_downcast::<Application>().unwrap()
     }
-    */
+    
 }
