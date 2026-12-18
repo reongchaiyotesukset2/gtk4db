@@ -76,7 +76,7 @@ mod imp {
 
             let window = Window::new(&app);
             window.present();
-            self.window.replace(Some(window.downgrade()));
+            //self.window.replace(Some(window.downgrade()));
 
             
         }
@@ -103,9 +103,9 @@ impl Application {
     pub fn run() -> glib::ExitCode {
                 
         let app = glib::Object::builder::<Application>()
-            .property("application-id", "com.example.gtk4")
+            .property("application-id", "com.example.myapp")
             .property("flags", gio::ApplicationFlags::HANDLES_OPEN)
-            .property("resource-base-path", "/com/example/gtk4")
+            .property("resource-base-path", "/com/example/myapp")
             .build();
         
 

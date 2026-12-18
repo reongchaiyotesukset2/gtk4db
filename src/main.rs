@@ -7,7 +7,7 @@ use application::Application;
 fn main()->glib::ExitCode {  
   
   gtk::init().expect("failed to init gtk");
-   let res = gio::Resource::load("resources.gresource")
+   let res = gio::Resource::load("data/resources.gresource")
         .expect("Could not load resources");
     
     gio::resources_register(&res);

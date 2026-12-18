@@ -20,12 +20,10 @@ mod imp {
     use super::*;
 
   #[derive(Default, gtk::CompositeTemplate, glib::Properties)]
-    #[template(resource = "com/example/myapp")]
+    #[template(resource = "/com/example/gtk4db")]
     
     #[properties(wrapper_type = super::Window)]
     pub struct Window {
-        #[template_child]
-        pub main_stack: TemplateChild<gtk::Stack>,
       
     }
 
@@ -38,7 +36,7 @@ mod imp {
 
         fn class_init(klass: &mut Self::Class) {
             klass.bind_template();
-           // klass.bind_template_instance_callbacks();
+      
             
         }
 
