@@ -10,6 +10,7 @@ use gtk::{
     subclass::prelude::*,
 };
 use crate::{
+  config,
     widgets::{Window},
 };
 
@@ -103,9 +104,9 @@ impl Application {
     pub fn run() -> glib::ExitCode {
                 
         let app = glib::Object::builder::<Application>()
-            .property("application-id", "com.example.myapp")
+            .property("application-id", config::APP_ID)
             .property("flags", gio::ApplicationFlags::HANDLES_OPEN)
-            .property("resource-base-path", "/com/example/myapp")
+            .property("resource-base-path", "/com/example/gtk4db")
             .build();
         
 

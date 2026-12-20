@@ -20,7 +20,7 @@ mod imp {
     use super::*;
 
   #[derive(Default, gtk::CompositeTemplate, glib::Properties)]
-    #[template(resource = "/com/example/gtk4db")]
+    #[template(resource = "/org/example/myapp/window.ui")]
     
     #[properties(wrapper_type = super::Window)]
     pub struct Window {

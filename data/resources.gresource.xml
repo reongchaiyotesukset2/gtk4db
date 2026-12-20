@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>  
 <gresources>
-  <gresource prefix="/com/example/gtk4db">
-    <file compressed="true" preprocess="xml-stripblanks" alias="/gtk4db/data/window.ui">window.ui</file>
+  <gresource prefix="/org/example/myapp">
+    <file compressed="true" preprocess="xml-stripblanks" alias="window.ui">window.ui</file>
   </gresource>
 </gresources>
