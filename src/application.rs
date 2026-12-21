@@ -1,16 +1,10 @@
-use std::{
-    collections::HashMap,
-    sync::{Arc, Mutex},
-};
-
 use adw::prelude::*;
 use gtk::{
     gio,
-    glib::{self, clone},
+    glib::{self},
     subclass::prelude::*,
 };
 use crate::{
-  config,
     widgets::{Window},
 };
 
@@ -21,22 +15,12 @@ mod imp {
 
     use super::*;
 
-    // The basic struct that holds our state and widgets
-    // (Ref)Cells are used for members which need to be mutable
     #[derive(Default, glib::Properties)]
     #[properties(wrapper_type = super::Application)]
     pub struct Application {
         pub window: RefCell<Option<glib::WeakRef<Window>>>,
-        #[property(get, set, construct)]
-        pub is_locked: Cell<bool>,
-        pub lock_timeout_id: RefCell<Option<glib::Source>>,
-        #[property(get, set, construct)]
-        pub can_be_locked: Cell<bool>,
-        #[property(get, set, construct_only)]
-        pub is_keyring_open: Cell<bool>,
+        
     }
-
-    // Sets up the basics for the GObject
     #[glib::object_subclass]
     impl ObjectSubclass for Application {
         const NAME: &'static str = "Application";
@@ -82,9 +66,7 @@ mod imp {
             
         }
 
-        fn open(&self, files: &[gio::File], _hint: &str) {
-            
-        }
+      
     }
     // This is empty, but we still need to provide an
     // empty implementation for each type we subclass.
@@ -104,7 +86,7 @@ impl Application {
     pub fn run() -> glib::ExitCode {
                 
         let app = glib::Object::builder::<Application>()
-            .property("application-id", config::APP_ID)
+            .property("application-id", "/com/example/gtk4db")
             .property("flags", gio::ApplicationFlags::HANDLES_OPEN)
             .property("resource-base-path", "/com/example/gtk4db")
             .build();

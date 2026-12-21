@@ -15,8 +15,8 @@
         <property name="content">
           <object class="AdwStatusPage">
             <property name="icon-name">applications-graphics-symbolic</property>
-            <property name="title">สวัสดี</property>
-            <property name="description">นี่คือหน้าต่าง AdwApplicationWindow ที่สร้างจาก template</property>
+            <property name="title">Hello</property>
+            <property name="description">this is Window AdwApplicationWindow create from to template</property>
           </object>
         </property>
       </object>

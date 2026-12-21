@@ -1,10 +1,8 @@
-use std::cell::OnceCell;
 
 use adw::prelude::*;
-use gettextrs::gettext;
 use gtk::{
     gio,
-    glib::{self, clone},
+    glib::{self},
     subclass::prelude::*,
 };
 
@@ -20,7 +18,7 @@ mod imp {
     use super::*;
 
   #[derive(Default, gtk::CompositeTemplate, glib::Properties)]
-    #[template(resource = "/org/example/myapp/window.ui")]
+    #[template(resource = "/com/example/gtk4db/window.ui")]
     
     #[properties(wrapper_type = super::Window)]
     pub struct Window {
@@ -49,7 +47,7 @@ mod imp {
     impl ObjectImpl for Window {
         fn constructed(&self) {
             self.parent_constructed();
-            let win = self.obj();
+            let _win = self.obj();
             
         }
     }
@@ -59,8 +57,7 @@ mod imp {
     impl AdwApplicationWindowImpl for Window {}
     impl InitableImpl for Window {
         fn init(&self, _cancellable: Option<&gio::Cancellable>) -> Result<(), glib::Error> {
-            let win = self.obj();
-           // let app = win.app();
+      
             
             Ok(())
         }
