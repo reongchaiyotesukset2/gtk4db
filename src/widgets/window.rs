@@ -1,4 +1,4 @@
-
+use std::cell::OnceCell;
 use adw::prelude::*;
 use gtk::{
     gio,
@@ -8,6 +8,7 @@ use gtk::{
 
 use crate::{
     application::Application,
+    models::{ProvidersModel},
 };
 
 
@@ -22,7 +23,8 @@ mod imp {
     
     #[properties(wrapper_type = super::Window)]
     pub struct Window {
-      
+      #[property(get, set, construct_only)]
+        pub model: OnceCell<ProvidersModel>,
     }
 
     #[glib::object_subclass]
@@ -74,7 +76,7 @@ glib::wrapper! {
 
 impl Window {
   
-    pub fn new(app: &Application) -> Self {
+    pub fn new(model: &ProvidersModel,app: &Application) -> Self {
         gio::Initable::builder()
             .property("application", app)
             .build(gio::Cancellable::NONE)

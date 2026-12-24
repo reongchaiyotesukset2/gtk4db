@@ -6,6 +6,9 @@ use gtk::{
 };
 use crate::{
     widgets::{Window},
+  models::{
+      ProvidersModel,
+    },
 };
 
 mod imp {
@@ -19,7 +22,7 @@ mod imp {
     #[properties(wrapper_type = super::Application)]
     pub struct Application {
         pub window: RefCell<Option<glib::WeakRef<Window>>>,
-        
+        pub model : ProvidersModel,
     }
     #[glib::object_subclass]
     impl ObjectSubclass for Application {
@@ -59,7 +62,7 @@ mod imp {
                 return;
             }
 
-            let window = Window::new(&app);
+            let window = Window::new(&self.model, &app);
             window.present();
             //self.window.replace(Some(window.downgrade()));
 
